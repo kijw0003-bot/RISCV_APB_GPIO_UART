@@ -106,13 +106,8 @@ module APB_Master (
             ACCESS: begin
                 decoder_en = 1'b1;
                 PENABLE = 1'b1;
-                if (ready & !transfer) begin
+                if (ready) begin
                     apb_state_next = IDLE;
-                end else if (ready & transfer) begin
-                    apb_state_next = SETUP;
-                    // temp_write_next = write;  // latching data
-                    // temp_addr_next  = addr;  // latching data
-                    // temp_wdata_next = wdata;  // latching data
                 end else begin
                     apb_state_next = ACCESS;
                 end
