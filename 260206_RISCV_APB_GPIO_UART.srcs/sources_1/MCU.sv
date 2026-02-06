@@ -3,10 +3,10 @@
 module MCU (
     input  logic       clk,
     input  logic       reset,
-    output logic [3:0] gpoa,
-    output logic [3:0] gpob,
-    input  logic [3:0] gpic,
-    inout  logic [3:0] gpiod
+    output logic [7:0] gpioa,
+    output logic [7:0] gpiob,
+    input  logic [7:0] gpioc,
+    inout  logic [7:0] gpiod
 );
 
     // ROM side signals  
@@ -23,20 +23,20 @@ module MCU (
     logic [31:0] PWDATA;
 
     logic        PSEL_RAM;
-    logic        PSEL_GPOA;
-    logic        PSEL_GPOB;
-    logic        PSEL_GPIC;
+    logic        PSEL_GPIOA;
+    logic        PSEL_GPIOB;
+    logic        PSEL_GPIOC;
     logic        PSEL_GPIOD;
 
     logic [31:0] PRDATA_RAM;
     logic [31:0] PRDATA_GPOA;
-    logic [31:0] PRDATA_GPOB;
-    logic [31:0] PRDATA_GPIC;
+    logic [31:0] PRDATA_GPIOB;
+    logic [31:0] PRDATA_GPIOC;
     logic [31:0] PRDATA_GPIOD;
 
     logic        PREADY_RAM;
-    logic        PREADY_GPOA;
-    logic        PREADY_GPOB;
+    logic        PREADY_GPIOA;
+    logic        PREADY_GPIOB;
     logic        PREADY_GPIOD;
     // Internal Interface Signals
     logic        transfer;
@@ -69,21 +69,21 @@ module MCU (
         .*,
         // APB Interface Signals
         .PSEL0(PSEL_RAM),
-        .PSEL1(PSEL_GPOA),
-        .PSEL2(PSEL_GPOB),
-        .PSEL3(PSEL_GPIC),
+        .PSEL1(PSEL_GPIOA),
+        .PSEL2(PSEL_GPIOB),
+        .PSEL3(PSEL_GPIOC),
         .PSEL4(PSEL_GPIOD),
 
         .PRDATA0(PRDATA_RAM),
         .PRDATA1(PRDATA_GPOA),
-        .PRDATA2(PRDATA_GPOB),
-        .PRDATA3(PRDATA_GPIC),
+        .PRDATA2(PRDATA_GPIOB),
+        .PRDATA3(PRDATA_GPIOC),
         .PRDATA4(PRDATA_GPIOD),
 
         .PREADY0(PREADY_RAM),
-        .PREADY1(PREADY_GPOA),
-        .PREADY2(PREADY_GPOB),
-        .PREADY3(PREADY_GPIC),
+        .PREADY1(PREADY_GPIOA),
+        .PREADY2(PREADY_GPIOB),
+        .PREADY3(PREADY_GPIOC),
         .PREADY4(PREADY_GPIOD)
     );
 
@@ -94,28 +94,28 @@ module MCU (
         .PREADY(PREADY_RAM)
     );
 
-    GPO_Periph U_GPOA (
+    GPIO_Periph U_GPIOA (
         .*,
-        .PSEL(PSEL_GPOA),
-        .PRDATA(PRDATA_GPOA),
-        .PREADY(PREADY_GPOA),
-        .gpo(gpoa)
+        .PSEL(PSEL_GPIOA),
+        .PRDATA(PRDATA_GPIOA),
+        .PREADY(PREADY_GPIOA),
+        .gpo(gpioa)
     );
-    GPO_Periph U_GPOB (
+    GPIO_Periph U_GPIOB (
         .*,
-        .PSEL(PSEL_GPOB),
-        .PRDATA(PRDATA_GPOB),
-        .PREADY(PREADY_GPOB),
-        .gpo(gpob)
+        .PSEL(PSEL_GPIOB),
+        .PRDATA(PRDATA_GPIOB),
+        .PREADY(PREADY_GPIOB),
+        .gpo(gpiob)
     );
 
-    GPI_Periph U_GPIC (
+    GPIO_Periph U_GPIOC (
         .*,
-        .PSEL(PSEL_GPIC),
-        .PRDATA(PRDATA_GPIC),
-        .PREADY(PREADY_GPIC),
+        .PSEL(PSEL_GPIOC),
+        .PRDATA(PRDATA_GPIOC),
+        .PREADY(PREADY_GPIOC),
         // External Signals
-        .gpi(gpic)
+        .gpi(gpioc)
     );
 
     GPIO_Periph U_GPIOD (
@@ -136,9 +136,9 @@ module MCU (
 
     // APB_Slave U_APB_Slave3 (
     //     .*,
-    //     .PSEL  (PSEL_GPIC),
-    //     .PRDATA(PRDATA_GPIC),
-    //     .PREADY(PREADY_GPIC)
+    //     .PSEL  (PSEL_GPIOC),
+    //     .PRDATA(PRDATA_GPIOC),
+    //     .PREADY(PREADY_GPIOC)
     // );
 
 endmodule
