@@ -28,9 +28,9 @@ module ControlUnit (
     assign {PCEn, regFileWe, aluSrcMuxSel, busWe, RFWDSrcMuxSel, branch, jal, jalr, transfer} = signals;
 
     typedef enum {
-        FETCH,
-        DECODE,
-        R_EXE,
+        FETCH,  // 명령어 가져오는 부분 
+        DECODE,  // 명령어를 해석
+        R_EXE,  // alu 를 이용한 계산하는 부분
         I_EXE,
         B_EXE,
         LU_EXE,
@@ -38,10 +38,10 @@ module ControlUnit (
         J_EXE,
         JL_EXE,
         S_EXE,
-        S_MEM,
+        S_MEM,  // RAM 저장하는 부분
         L_EXE,
         L_MEM,
-        L_WB
+        L_WB    // RAM 에서 데이터 가져와서 register 에 저장하는 부분
     } state_t;
 
     state_t state, state_next;

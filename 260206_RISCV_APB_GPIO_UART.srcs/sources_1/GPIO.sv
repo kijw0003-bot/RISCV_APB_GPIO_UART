@@ -13,31 +13,29 @@ module GPIO_Periph (
     output logic [31:0] PRDATA,
     output logic        PREADY,
     // External Signals
-    inout  logic [ 3:0] gpio
+    inout  logic [ 7:0] gpio
 );
 
-    logic [3:0] moder;
-    logic [3:0] idr;
-    logic [3:0] odr;
+    logic [7:0] moder;
+    logic [7:0] idr;
+    logic [7:0] odr;
 
     APB_SlaveIntrf_GPIO U_APB_SlaveIntrf_GPIO (.*);
     GPIO U_GPIO (.*);
 
-
-
 endmodule
 
 module GPIO (
-    input  logic [3:0] moder,
-    output logic [3:0] idr,
-    input  logic [3:0] odr,
-    inout  logic [3:0] gpio
+    input  logic [7:0] moder,
+    output logic [7:0] idr,
+    input  logic [7:0] odr,
+    inout  logic [7:0] gpio
 );
 
     genvar i;
 
     generate
-        for (i = 0; i < 4; i++) begin
+        for (i = 0; i < 8; i++) begin
             assign gpio[i] = moder[i] ? odr[i] : 1'bz;
             assign idr[i]  = moder[i] ? 1'bz : gpio[i];
         end
@@ -59,16 +57,16 @@ module APB_SlaveIntrf_GPIO (
     output logic [31:0] PRDATA,
     output logic        PREADY,
     // Internal Signals
-    output logic [ 3:0] moder,
-    input  logic [ 3:0] idr,
-    output logic [ 3:0] odr
+    output logic [ 7:0] moder,
+    input  logic [ 7:0] idr,
+    output logic [ 7:0] odr
 );
 
 
     logic [31:0] slv_reg0, slv_reg1, slv_reg2, slv_reg3;
 
-    assign moder = slv_reg0[3:0];
-    assign odr   = slv_reg2[3:0];
+    assign moder = slv_reg0[7:0];
+    assign odr   = slv_reg2[7:0];
     // assign slv_reg1 = {{28{1'b0}}, idr};
 
     always_ff @(posedge PCLK, posedge PRESET) begin
@@ -91,7 +89,7 @@ module APB_SlaveIntrf_GPIO (
                 end else begin
                     case (PADDR[3:2])
                         2'd0: PRDATA <= slv_reg0;
-                        2'd1: PRDATA <= {{28{1'b0}}, idr};  //{28'b0, idr};
+                        2'd1: PRDATA <= {{24{1'b0}}, idr};  //{28'b0, idr};
                         2'd2: PRDATA <= slv_reg2;
                         2'd3: PRDATA <= slv_reg3;
                     endcase
